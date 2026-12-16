@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-042824-674C-PrimePrimitiveRootBelowOddPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3a0f5871470c392d83227b6e35837b50eb8d97340619875ec0a774ef5d31f9b1",
+      "source": {
+        "revision": "df091c7bc22d20e996068a99257157aa09291024",
+        "path": "README.md",
+        "sha256": "8d4edba1552b46640f02d4a22458c2b0a8bc02706d03432dda58541f15c63236",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 233, first complete paragraph, final sentence, immediately after the discussion of Artin’s conjecture. The sentence asks for a prime primitive root strictly below the prime modulus.",
+        "prior_credit": "Paul Erdős posed the question in the cited 1965 source. McGown, Treviño and Trudgian proved the stronger bound above 2791 assuming Dirichlet GRH. Levent Alpöge with Claude supplied the Dirichlet nonvanishing result independently checked by Andrew Sutherland. The pinned Lean proof by lixiang90 establishes the full odd-prime answer."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every odd prime $p$, does there exist a prime $q<p$ whose residue class has multiplicative order $p-1$ modulo $p$? Equivalently, the class of $q$ must generate $(\\mathbb{Z}/p\\mathbb{Z})^\\times$.",
+          "title": "Prime primitive roots below every odd prime modulus (Erdős 985)",
+          "value": "The formal statement fixes the odd-prime domain, the strict size bound, and the requirement that the witness itself be prime. It permits a direct comparison with the published bound and the complete external Lean proof."
+        },
+        "zh": {
+          "statement": "对每个奇素数 $p$，是否存在素数 $q<p$，使得 $q$ 的剩余类在模 $p$ 下的乘法阶为 $p-1$？等价地，$q$ 的剩余类应生成 $(\\mathbb{Z}/p\\mathbb{Z})^\\times$。",
+          "title": "小于每个奇素数模数的素数原根（埃尔德什第 985 题）",
+          "value": "形式化题面明确奇素数定义域、严格大小界和见证本身为素数的要求，可将发表的上界和完整外部 Lean 解答逐项对回原问。"
+        }
+      }
+    }
+  }
 }
