@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=2 由不等于 2 的条件排除，自然数 0 和 1 由素性条件排除。",
+      "clause": "odd-prime-domain",
+      "conclusion": "对每个属于该范围的 p，结论要求存在满足全部约束的素数 q。",
+      "definitions": "Nat.Prime 表示自然数素性，偶素数唯一为 2，因此两个前提一起恰好刻画奇素数。",
+      "dependencies": "Lean 固定稿只导入 Mathlib，外部展开式同样对全部自然数 p 使用这两个前件。",
+      "hypotheses": "Lean 的前件是 p.Prime 和 p ≠ 2。p=3 起的奇素数均在这一前件范围内。",
+      "nonvacuity": "p=3 满足所有前件，q=2 在模 3 的乘法阶为 2。",
+      "quantifiers": "自然数 p 由全称量词绑定，存在见证 q 可以随 p 变化。",
+      "scope_and_credit": "Erdős 的第 233 页原句给出问题，双语稿明确登记全部奇素数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q=p 不满足严格大小关系。q=2 可以作为见证，例如在 p=3 时成立。",
+      "clause": "smaller-prime-witness",
+      "conclusion": "存在一个自然数代表元既是素数又严格小于 p，同一个 q 还须满足乘法阶条件。",
+      "definitions": "q.Prime 表示代表元 q 本身为素数，q < p 是严格的自然数比较。",
+      "dependencies": "由自然数素性和 0<q<p 可知 q 在 ZMod p 中非零，再由 p 为素数可知其可逆。",
+      "hypotheses": "见证受当前的奇素数 p 约束。Lean 的合取要求 q 的素性与严格上界同时成立。",
+      "nonvacuity": "模 3 时 q=2 是素数且小于 3，乘方一次为 2、两次为 1。",
+      "quantifiers": "给定任一奇素数 p，存在量词只绑定一个共同满足素性、大小与阶约束的自然数 q。",
+      "scope_and_credit": "原刊逐字写出 “a prime q < p”。后来的条件性上界强于此大小条件，仅覆盖它所声明的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=3 时阶恰为 2。作为单位的 1 阶为 1，在任何奇素数模数下都达不到 p−1。",
+      "clause": "multiplicative-order",
+      "conclusion": "Lean 以等式要求阶恰为 p−1，自然数减法在 p≥3 时给出预期数值。",
+      "definitions": "q : ZMod p 表示自然数 q 的模 p 剩余类，orderOf 给出其乘法阶。",
+      "dependencies": "Mathlib 提供 ZMod 与 orderOf，固定外部定理的展开式使用同一投射、阶和等式。",
+      "hypotheses": "p 的素性给出模 p 域，q 为小于 p 的素数使 q 的剩余类属于单位群。",
+      "nonvacuity": "模 3 时 2 的一次幂不等于 1 且平方等于 1，因而等式在最小模数有实例。",
+      "quantifiers": "orderOf 的自变量使用同一个存在量化的 q，并由当前全称量化的 p 确定取模。",
+      "scope_and_credit": "Erdős 的 primitive root 在该素数模数下对应满乘法阶。JSP818.erdos_985 给出完整肯定答案。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=3 时单位群为模 3 的 1 与 2，q=2 生成两者。p=2 的边界仍由见证的素性和严格界决定。",
+      "clause": "unit-group-generator",
+      "conclusion": "元素所生成的循环子群大小等于乘法阶，因此阶为 p−1 当且仅当生成整个单位群。",
+      "definitions": "整数模 p 的剩余环有 p 个元素，p 为素数时其单位群是全部 p−1 个非零元素。",
+      "dependencies": "等价推导只依赖素数模域、有限单位群的大小与元素阶的定义。",
+      "hypotheses": "见证为素数且严格小于模数，故代表的剩余类非零并有乘法逆。",
+      "nonvacuity": "模 3 的见证的幂取遍单位群的两个元素，具体实现双语稿的等价表述。",
+      "quantifiers": "每个奇素数 p 的结论用同一个 q 作为乘法群的生成元，生成的对象为整个单位群。",
+      "scope_and_credit": "两种语言均写明单位群的生成条件，其范围与原刊的素数原根要求一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "被排除的唯一素数为 2。最小纳入的模数为 3，见证可取 2。",
+      "clause": "original-boundary-at-two",
+      "conclusion": "原句按全部素数解读时由 p=2 否证，固定命题覆盖唯一剩余的奇素数范围。",
+      "definitions": "自然数中的素数至少为 2，且大于 2 的素数都是奇数。",
+      "dependencies": "该反例只依赖自然数的素性和严格大小关系，无需解析估计或外部引理。",
+      "hypotheses": "当 p=2 时，见证须同时满足 q.Prime 与 q<2，这两个条件无法同时成立。",
+      "nonvacuity": "除此边界仍有无限多个奇素数。直接检查 p=3 可见固定命题前件非空。",
+      "quantifiers": "原句的逐字全称覆盖 p=2。Lean 在全称量词内用 p ≠ 2 保留其余全部素数。",
+      "scope_and_credit": "原刊原句没有明列 p=2 例外。冻结稿的 English assumptions 与中文假设均交代逐字边界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d190eff1ca79da45ae4f7380728793ecb277191850fb9c6f6b72d685ca07f2aa",
+  "repository": "lean4human/L4H-20261216-042824-674C-PrimePrimitiveRootBelowOddPrime",
+  "reviewer_operation": "site-review-xIKiHGhqv8EY1Ffztmyk4RLscZMLQqS7UwrfDXy8GNA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul Erdős 在 1965 年原刊印刷第 233 页（PDF 第 39 页）紧接 Artin 猜想写道 “As far as I know it is not even known whether to every p there is a prime q < p which is a primitive root of p.” 若逐字量化全部素数，p=2 即构成反例，因为任何素数至少为 2。冻结稿在两种语言均交代此例外，并收入全部奇素数这个剩余范围。在该范围内，对任意素数 p 给出某个素数 q，要求 q<p 并且 q 模 p 的阶为 p−1，正好回答所登记的存在性问题。因为 0<q<p，其剩余类可逆，且单位群恰有 p−1 个元素，阶等于 p−1 当且仅当生成整个单位群。JSP818.erdos_985 的 Unconditional.lean 以该定理直接证明逐项展开的同一命题，传递公理记录仅列 propext、Classical.choice 和 Quot.sound。核验提交与所引提交的差异限于 README 及新增核验材料，正式证明和展开式相同。",
+  "source_digest": "e4470673be57cc4a2c42f8fab030cdd0b32bb5c3f5cce1d8592c9777e33ce1db",
+  "target_id": "proposition"
+}
