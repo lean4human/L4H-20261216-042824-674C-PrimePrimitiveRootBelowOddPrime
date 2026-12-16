@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime $p$",
+      "id": "odd-prime-domain",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p ≠ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a prime $q<p$",
+      "id": "smaller-prime-witness",
+      "lean_fragment": "∃ q : ℕ, q.Prime ∧ q < p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose residue class has multiplicative order $p-1$ modulo $p$",
+      "id": "multiplicative-order",
+      "lean_fragment": "orderOf (q : ZMod p) = p - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，$q$ 的剩余类应生成 $(\\mathbb{Z}/p\\mathbb{Z})^\\times$。",
+      "id": "unit-group-generator",
+      "lean_fragment": "q.Prime ∧ q < p ∧ orderOf (q : ZMod p) = p - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At p = 2 there is no smaller prime, so the literal all-primes statement has that immediate counterexample. The target asks for the complete odd-prime range.",
+      "id": "original-boundary-at-two",
+      "lean_fragment": "p.Prime → p ≠ 2 →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b3f14a8c77c81fb72edb35ffa66dd7526c8c527",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for a prime representative strictly below each odd prime modulus and of multiplicative order one less than that modulus. The pinned external theorem supplies a proof for the entire range.",
+      "credit": "Paul Erdős posed the question in the cited 1965 article. Kevin McGown, Enrique Treviño and Tim Trudgian established a stronger bound above 2791 under Dirichlet GRH. Levent Alpöge with Claude supplied the nonvanishing theorem checked independently by Andrew Sutherland. The full Lean proof for odd primes is by lixiang90.",
+      "motivation": "Erdős asked whether every prime modulus admits a strictly smaller prime among its primitive roots. The modulus two has no smaller prime, leaving the question for all odd prime moduli.",
+      "statement": "For every odd prime $p$, does there exist a prime $q<p$ whose residue class has multiplicative order $p-1$ modulo $p$? Equivalently, the class of $q$ must generate $(\\mathbb{Z}/p\\mathbb{Z})^\\times$.",
+      "title": "Prime primitive roots below every odd prime modulus (Erdős 985)"
+    },
+    "zh": {
+      "contribution": "固定命题要求每个奇素数模数都有严格小于它的素数代表元，且该代表元的乘法阶恰为模数减一。固定版本的外部 Lean 定理覆盖这一完整范围。",
+      "credit": "Paul Erdős 在所引一九六五年论文中提出问题。Kevin McGown、Enrique Treviño 和 Tim Trudgian 在 Dirichlet 广义黎曼假设下证明了模数大于 2791 时的更强上界。Levent Alpöge 与 Claude 给出非消失定理，Andrew Sutherland 独立核验。完整的奇素数结论由 lixiang90 用 Lean 证明。",
+      "motivation": "埃尔德什问每个素数模数是否都有严格小于它的素数原根。模数为二时没有更小的素数，剩余问题涵盖所有奇素数。",
+      "statement": "对每个奇素数 $p$，是否存在素数 $q<p$，使得 $q$ 的剩余类在模 $p$ 下的乘法阶为 $p-1$？等价地，$q$ 的剩余类应生成 $(\\mathbb{Z}/p\\mathbb{Z})^\\times$。",
+      "title": "小于每个奇素数模数的素数原根（埃尔德什第 985 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-042824-674C-PrimePrimitiveRootBelowOddPrime",
+  "review_scope": {
+    "boundary_cases": "p=2 时没有更小的素数。p=3 可取 q=2。q=p 被严格小于排除，而 q 本身可以是 2。",
+    "correspondence": {
+      "conclusion": "存在自然数 q，使 q.Prime、q < p 与 orderOf (q : ZMod p) = p - 1 同时成立。",
+      "correspondence": "严格范围和素性使 q 的剩余类可逆，而单位群的阶为 p−1，故固定等式与原根条件等价。",
+      "definitions": "素数 p 的模 p 剩余环是域。其单位群由全部非零元素组成，素数原根的剩余类应生成该群。",
+      "hypotheses": "Lean 以 p.Prime 和 p ≠ 2 约束任意自然数 p，恰好覆盖全部奇素数。",
+      "reviewer": "site-review-xIKiHGhqv8EY1Ffztmyk4RLscZMLQqS7UwrfDXy8GNA",
+      "scope": "双语稿都解释逐字的全部素数命题在 2 处有反例，登记目标保留全体奇素数的存在性问题。",
+      "source_statement": "Paul Erdős，1965 年，印刷第 233 页，第一个完整段落最后一句，紧接 Artin 猜想。As far as I know it is not even known whether to every p there is a prime q < p which is a primitive root of p."
+    },
+    "dependencies": "目标导入 Mathlib。外部闭合定理使用固定精简版 Dirichlet 非消失定理和 Lean 核验的有限覆盖。上游公理记录只列 propext、Classical.choice 与 Quot.sound。",
+    "domains": "p、q 取自然数，p 是奇素数。取模后 q 是 ZMod p 中的单位，阶与 p−1 都是自然数。",
+    "nonvacuity": "p=3 满足前件。模 3 的 2 一次幂为 2，平方为 1，所以它有阶 2。",
+    "preparer": "site-publication-8b3f14a8c77c81fb72edb35ffa66dd7526c8c527",
+    "reviewer": "site-review-xIKiHGhqv8EY1Ffztmyk4RLscZMLQqS7UwrfDXy8GNA",
+    "source_sha256": "e4470673be57cc4a2c42f8fab030cdd0b32bb5c3f5cce1d8592c9777e33ce1db",
+    "target_digest": "3a0f5871470c392d83227b6e35837b50eb8d97340619875ec0a774ef5d31f9b1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 233, first complete paragraph, final sentence, immediately after the discussion of Artin’s conjecture. The sentence asks for a prime primitive root strictly below the prime modulus.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the cited 1965 source. McGown, Treviño and Trudgian proved the stronger bound above 2791 assuming Dirichlet GRH. Levent Alpöge with Claude supplied the Dirichlet nonvanishing result independently checked by Andrew Sutherland. The pinned Lean proof by lixiang90 establishes the full odd-prime answer.",
+    "revision": "8b3f14a8c77c81fb72edb35ffa66dd7526c8c527",
+    "sha256": "e4470673be57cc4a2c42f8fab030cdd0b32bb5c3f5cce1d8592c9777e33ce1db"
+  },
+  "source_digest": "e4470673be57cc4a2c42f8fab030cdd0b32bb5c3f5cce1d8592c9777e33ce1db",
+  "sources": {
+    "README.md": {
+      "sha256": "e4470673be57cc4a2c42f8fab030cdd0b32bb5c3f5cce1d8592c9777e33ce1db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ p : ℕ, p.Prime → p ≠ 2 →\n  ∃ q : ℕ, q.Prime ∧ q < p ∧ orderOf (q : ZMod p) = p - 1\n\n)\n",
+    "state": "preparing",
+    "target_digest": "3a0f5871470c392d83227b6e35837b50eb8d97340619875ec0a774ef5d31f9b1"
+  },
+  "target_id": "proposition"
+}
