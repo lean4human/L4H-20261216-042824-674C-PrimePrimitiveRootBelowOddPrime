@@ -1,3 +1,19 @@
+# Prime primitive roots below every odd prime modulus (Erdős 985)
+
+## Original statement
+
+For every odd prime $p$, does there exist a prime $q<p$ whose residue class has multiplicative order $p-1$ modulo $p$? Equivalently, the class of $q$ must generate $(\mathbb{Z}/p\mathbb{Z})^\times$.
+
+## Source or original work
+
+Paul Erdős, Some Recent Advances and Current Problems in Number Theory, Lectures on Modern Mathematics III (1965), p. 233.
+
+## Definitions and assumptions
+
+$p$ ranges over the prime natural numbers with $p\ne 2$. The excluded prime $p=2$ has no smaller prime.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
